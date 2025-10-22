@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Dear Sister</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="page-welcome" class="page active">
+        <h1>FOR MY LOVELY SISTER</h1>
+        <h2>Happy Bhai Dooj</h2>
+        <p>You've always been my biggest supporter...</p>
+        <img src="assets/images/my-welcome-pic.jpg" alt="Brother and Sister">
+    </section>
+
+    <section id="page-game" class="page">
+        <h2>Fill in the blanks to get a Heart emoji</h2>
+        <p>Click the 3 special boxes!</p>
+    
+        <div class="game-grid">
+            <div class="grid-item"><img src="assets/images/x-icon.png" alt="x"></div>
+            <div class="grid-item"><img src="assets/images/x-icon.png" alt="x"></div>
+            <div class="grid-item game-clickable" data-id="1">?</div>
+    
+            <div class="grid-item"><img src="assets/images/x-icon.png" alt="x"></div>
+            <div class="grid-item game-clickable" data-id="2">?</div>
+            <div class="grid-item"><img src="assets/images/x-icon.png" alt="x"></div>
+    
+            <div class="grid-item"><img src="assets/images/x-icon.png" alt="x"></div>
+            <div classs="grid-item"><img src="assets/images/x-icon.png" alt="x"></div>
+            <div class="grid-item game-clickable" data-id="3">?</div>
+        </div>
+    
+        <div id="game-success-msg" class="success-message">
+            <h3>You Both are Best Brother and Sister For Life❤️</h3>
+        </div>
+    </section>
+
+    <section id="page-letter" class="page">
+        <p class="letter-subheading">A LETTER</p>
+        <h2>FROM YOUR BHAI 💎</h2>
+        <img src="assets/images/shinchan.gif" alt="Shinchan" class="letter-char">
+        <div class="letter-content">
+            <p>Dear Sis ❤️,</p>
+            <p id="letter-text"></p>
+            <p class="letter-signature">
+                - With love, your brother 💖
+            </p>
+        </div>
+    </section>
+
+    <section id="page-memories" class="page">
+        <h2>Our Precious Memories 📸</h2>
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slide active-slide">
+                    <img src="assets/images/bestsis.jpg" alt="Memory 1">
+                    <p>Best Sister Ever ❤️</p>
+                </div>
+                <div class="slide">
+                    <img src="assets/images/crime.jpg" alt="Memory 2">
+                    <p>My Partner in Crime 😜</p>
+                </div>
+                <div class="slide">
+                    <img src="assets/images/choti.jpg" alt="Memory 3">
+                    <p>Tu abhi choti hai...</p>
+                </div>
+            </div>
+    
+            <button class="slider-btn slider-prev">❮</button>
+            <button class="slider-btn slider-next">❯</button>
+        </div>
+    </section>
+
+    <section id="page-music" class="page">
+        <h2>A Few Songs For You 💖</h2>
+        <div class="music-player">
+            <img src="assets/images/music-placeholder.png" alt="Album Art" id="album-art" class="album-art">
+            <h3 id="song-title">Song Title</h3>
+            <p id="song-artist">Artist</p>
+    
+            <audio id="audio-player"></audio>
+    
+            <div class="player-controls">
+                <button id="prev-track-btn">⏮</button>
+                <button id="play-pause-btn">▶️</button>
+                <button id="next-track-btn">⏭</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-thankyou" class="page">
+        <img src="assets/images/hello-kitty-final.png" alt="Thank You" class="final-char">
+        <p class="letter-subheading">FROM YOUR BHAI, WITH LOVE</p>
+        <h2>Thank You</h2>
+        <h3>FOR ALWAYS BEING THERE</h3>
+        <p>
+            You make every small thing brighter and happier.
+            I'm lucky to have you - thanks for being the
+            sweetest part of my days.
+        </p>
+        <p class="final-signature">
+            Made with ❤️, chocolates 🍫 & sparkles ✨ - always yours.
+        </p>
+    </section>
+
+    <div class="nav-buttons">
+        <button id="back-btn">← Back</button>
+        <button id="next-btn">Next →</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

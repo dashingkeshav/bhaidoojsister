@@ -1,0 +1,333 @@
+/* --- Global & Font Styles --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdfaf6; /* Light cream background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Prevents scrolling */
+    color: #333;
+}
+
+h1, h2, h3 {
+    color: #d14a6b; /* Main Pink Color */
+}
+
+/* --- Core Page Logic --- */
+.page {
+    display: none; /* Hide all pages by default */
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    padding: 30px 40px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    position: relative; /* For positioning child elements */
+}
+
+.page.active {
+    display: block; /* Show ONLY the active page */
+}
+
+/* --- Global Navigation Buttons --- */
+.nav-buttons {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 200;
+}
+
+.nav-buttons button {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#next-btn {
+    background-color: #ffc0cb; /* Pink */
+    color: #8b0000;
+}
+
+#back-btn {
+    background-color: #b0e0e6; /* Blue */
+    color: #00008b;
+}
+
+.nav-buttons button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Page 1: Welcome Styles --- */
+#page-welcome img {
+    max-width: 300px;
+    margin-top: 20px;
+}
+
+/* --- Page 2: Game Styles --- */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 300px;
+    margin: 20px auto;
+}
+
+.grid-item {
+    width: 80px;
+    height: 80px;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: #a0a0a0;
+    border: 2px dashed #d0d0d0;
+}
+
+.grid-item img {
+    width: 50%;
+    height: 50%;
+    opacity: 0.5;
+}
+
+.game-clickable {
+    background-color: #fceef1; /* Light pink */
+    color: #d14a6b;
+    cursor: pointer;
+    border: 2px dashed #ffc0cb;
+    transition: all 0.2s ease;
+}
+
+.game-clickable:hover {
+    transform: scale(1.05);
+}
+
+.game-clickable.clicked {
+    background-color: #ffc0cb;
+    color: white;
+    font-size: 2.5rem;
+    border-style: solid;
+}
+
+/* Success message is hidden by default */
+.success-message {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    
+    /* This makes it overlay on top */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    z-index: 100;
+}
+
+.success-message.show {
+    display: block;
+}
+
+/* --- Page 3: Letter Styles --- */
+#page-letter {
+    position: relative; /* For positioning the image */
+}
+
+.letter-char {
+    width: 300px;
+    margin-top: 15px;
+}
+
+.letter-subheading {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 0;
+    text-transform: uppercase;
+}
+
+.letter-content {
+    text-align: left;
+    margin-top: 20px;
+    background: #fffafa;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #f0f0f0;
+    min-height: 150px; /* Give space for text */
+}
+
+.letter-signature {
+    text-align: right;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+/* This creates the blinking cursor effect */
+#letter-text::after {
+    content: '|';
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* --- Page 4: Slider Styles --- */
+.slider-container {
+    position: relative;
+    max-width: 400px;
+    margin: 20px auto;
+    border: 2px solid #f0f0f0;
+    border-radius: 10px;
+    overflow: hidden; /* This is important */
+}
+
+.slider {
+    display: flex; 
+}
+
+.slide {
+    display: none; /* Hide all slides by default */
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    animation: fadeIn 0.5s ease;
+}
+
+.slide.active-slide {
+    display: block; /* Show only the active one */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+.slide img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.slide p {
+    font-weight: 600;
+    color: #d14a6b;
+    margin-top: 10px;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    color: #d14a6b;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.slider-prev {
+    left: 10px;
+}
+
+.slider-next {
+    right: 10px;
+}
+
+/* --- Page 5: Music Player Styles --- */
+.music-player {
+    background: #fffafa;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.album-art {
+    width: 200px;
+    height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+#song-title {
+    color: #d14a6b;
+    margin: 10px 0 0 0;
+    font-size: 1.5rem;
+}
+
+#song-artist {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin: 0 0 20px 0;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.player-controls button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #aaa;
+    transition: all 0.2s ease;
+}
+
+.player-controls button:hover {
+    color: #d14a6b;
+    transform: scale(1.1);
+}
+
+#play-pause-btn {
+    font-size: 2.5rem;
+    color: #d14a6b;
+}
+
+/* --- Page 6: Thank You Styles --- */
+#page-thankyou {
+    position: relative;
+}
+
+.final-char {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 120px;
+    opacity: 0.8;
+}
+
+.final-signature {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #aaa;
+}
